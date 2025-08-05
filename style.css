@@ -1,0 +1,150 @@
+/* 全体的な設定 */
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    overflow: hidden;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+#plot-container {
+    flex-grow: 1;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+    padding-bottom: 220px; /* ★ パネルの高さ分の余白 */
+    box-sizing: border-box;
+    transform: translateY(-80px); /* ★ プロットを上に移動 */
+}
+
+#ui-container {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    
+    position: fixed; /* ★ 修正: fixedで下部固定 */
+    bottom: 20px; /* ★ 修正: 画面下からの距離 */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* UIパネルのスタイル */
+.ui-panel {
+    width: 95%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.8); /* ★ 修正: 透過と背景色 */
+    backdrop-filter: blur(5px); /* ★ 修正: ブラー効果 */
+    padding: 15px;
+    box-sizing: border-box;
+    border-radius: 8px; /* ★ 修正: 角を丸くする */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    user-select: none;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* ★ 修正: 浮いている影 */
+}
+
+/* カラープレビューのスタイル */
+.color-preview-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 10px;
+}
+#color-preview-box {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.color-code-output {
+    font-size: 1.2em;
+    font-family: monospace;
+    text-align: center;
+}
+
+/* スライダーと値表示のコンテナ */
+.slider-with-value {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.slider-with-value label {
+    flex-grow: 1;
+}
+.slider-with-value input[type="range"] {
+    flex-grow: 2;
+}
+.slider-with-value span {
+    width: 40px;
+    text-align: right;
+    font-family: monospace;
+}
+
+/* スライダーのスタイル */
+.ui-panel input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: #d3d3d3;
+    outline: none;
+    opacity: 0.7;
+    transition: opacity .2s;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.ui-panel input[type="range"]:hover {
+    opacity: 1;
+}
+.ui-panel input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background: #4a90e2;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+.ui-panel input[type="range"]::-moz-range-thumb {
+    width: 25px;
+    height: 25px;
+    background: #4a90e2;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    box-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+@media (min-width: 600px) {
+    #container {
+        flex-direction: row;
+    }
+    #ui-container {
+        width: 300px;
+        border-top: none;
+        border-left: 1px solid #ccc;
+        position: relative; /* ★ 修正: PCではrelativeに戻す */
+        bottom: auto;
+        left: auto;
+        transform: none;
+    }
+    .ui-panel {
+        width: auto;
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(5px);
+        border-radius: 8px;
+    }
+}

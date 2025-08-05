@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Color Plot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="container">
+        <div id="plot-container"></div>
+        
+        <div id="ui-container">
+            <div class="ui-panel">
+                <div class="color-preview-container">
+                    <div id="color-preview-box"></div>
+                    <p class="color-code-output" id="color-code">#FF0000</p>
+                </div>
+
+                <div class="slider-with-value">
+                    <label for="point-size">点サイズ</label>
+                    <input type="range" id="point-size" min="0.01" max="1.0" step="0.01" value="0.01">
+                    <span id="point-size-value">0.01</span>
+                </div>
+                
+                <div class="slider-with-value">
+                    <label for="highlight-r">強調R</label>
+                    <input type="range" id="highlight-r" min="0" max="255" value="255">
+                    <span id="highlight-r-value">255</span>
+                </div>
+
+                <div class="slider-with-value">
+                    <label for="highlight-g">強調G</label>
+                    <input type="range" id="highlight-g" min="0" max="255" value="0">
+                    <span id="highlight-g-value">0</span>
+                </div>
+
+                <div class="slider-with-value">
+                    <label for="highlight-b">強調B</label>
+                    <input type="range" id="highlight-b" min="0" max="255" value="0">
+                    <span id="highlight-b-value">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
